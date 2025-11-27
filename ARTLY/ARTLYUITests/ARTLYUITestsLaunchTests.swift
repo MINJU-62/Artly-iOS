@@ -1,13 +1,13 @@
 //
-//  Artly_iOSUITestsLaunchTests.swift
-//  Artly_iOSUITests
+//  ARTLYUITestsLaunchTests.swift
+//  ARTLYUITests
 //
-//  Created by Minju on 9/26/25.
+//  Created by Minju on 10/1/25.
 //
 
 import XCTest
 
-final class Artly_iOSUITestsLaunchTests: XCTestCase {
+final class ARTLYUITestsLaunchTests: XCTestCase {
 
     override class var runsForEachTargetApplicationUIConfiguration: Bool {
         true

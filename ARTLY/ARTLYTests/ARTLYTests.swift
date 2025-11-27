@@ -1,14 +1,14 @@
 //
-//  Artly_iOSTests.swift
-//  Artly_iOSTests
+//  ARTLYTests.swift
+//  ARTLYTests
 //
-//  Created by Minju on 9/26/25.
+//  Created by Minju on 10/1/25.
 //
 
 import Testing
-@testable import Artly_iOS
+@testable import ARTLY
 
-struct Artly_iOSTests {
+struct ARTLYTests {
 
     @Test func example() async throws {
         // Write your test here and use APIs like `#expect(...)` to check expected conditions.

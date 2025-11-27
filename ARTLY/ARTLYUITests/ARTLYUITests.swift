@@ -1,13 +1,13 @@
 //
-//  Artly_iOSUITests.swift
-//  Artly_iOSUITests
+//  ARTLYUITests.swift
+//  ARTLYUITests
 //
-//  Created by Minju on 9/26/25.
+//  Created by Minju on 10/1/25.
 //
 
 import XCTest
 
-final class Artly_iOSUITests: XCTestCase {
+final class ARTLYUITests: XCTestCase {
 
     override func setUpWithError() throws {
         // Put setup code here. This method is called before the invocation of each test method in the class.

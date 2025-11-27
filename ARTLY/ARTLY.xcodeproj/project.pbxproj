@@ -7,62 +7,75 @@
 	objects = {
 
 /* Begin PBXContainerItemProxy section */
-		2D61AC452E866485007F10F4 /* PBXContainerItemProxy */ = {
+		2D7C13822E8D466A00711549 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = 2D61AC2F2E866483007F10F4 /* Project object */;
+			containerPortal = 2D7C13632E8D466800711549 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 2D61AC362E866483007F10F4;
-			remoteInfo = Artly_iOS;
+			remoteGlobalIDString = 2D7C136A2E8D466800711549;
+			remoteInfo = ARTLY;
 		};
-		2D61AC4F2E866485007F10F4 /* PBXContainerItemProxy */ = {
+		2D7C138C2E8D466A00711549 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = 2D61AC2F2E866483007F10F4 /* Project object */;
+			containerPortal = 2D7C13632E8D466800711549 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 2D61AC362E866483007F10F4;
-			remoteInfo = Artly_iOS;
+			remoteGlobalIDString = 2D7C136A2E8D466800711549;
+			remoteInfo = ARTLY;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		2D61AC372E866483007F10F4 /* Artly_iOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Artly_iOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		2D61AC442E866485007F10F4 /* Artly_iOSTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Artly_iOSTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		2D61AC4E2E866485007F10F4 /* Artly_iOSUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Artly_iOSUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		2D7C136B2E8D466800711549 /* ARTLY.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ARTLY.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2D7C13812E8D466A00711549 /* ARTLYTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ARTLYTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		2D7C138B2E8D466A00711549 /* ARTLYUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ARTLYUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		2D7C13932E8D466A00711549 /* Exceptions for "ARTLY" folder in "ARTLY" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 2D7C136A2E8D466800711549 /* ARTLY */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		2D61AC392E866483007F10F4 /* Artly_iOS */ = {
+		2D7C136D2E8D466800711549 /* ARTLY */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Artly_iOS;
+			exceptions = (
+				2D7C13932E8D466A00711549 /* Exceptions for "ARTLY" folder in "ARTLY" target */,
+			);
+			path = ARTLY;
 			sourceTree = "<group>";
 		};
-		2D61AC472E866485007F10F4 /* Artly_iOSTests */ = {
+		2D7C13842E8D466A00711549 /* ARTLYTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Artly_iOSTests;
+			path = ARTLYTests;
 			sourceTree = "<group>";
 		};
-		2D61AC512E866485007F10F4 /* Artly_iOSUITests */ = {
+		2D7C138E2E8D466A00711549 /* ARTLYUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Artly_iOSUITests;
+			path = ARTLYUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		2D61AC342E866483007F10F4 /* Frameworks */ = {
+		2D7C13682E8D466800711549 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		2D61AC412E866485007F10F4 /* Frameworks */ = {
+		2D7C137E2E8D466A00711549 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		2D61AC4B2E866485007F10F4 /* Frameworks */ = {
+		2D7C13882E8D466A00711549 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -72,22 +85,22 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		2D61AC2E2E866483007F10F4 = {
+		2D7C13622E8D466800711549 = {
 			isa = PBXGroup;
 			children = (
-				2D61AC392E866483007F10F4 /* Artly_iOS */,
-				2D61AC472E866485007F10F4 /* Artly_iOSTests */,
-				2D61AC512E866485007F10F4 /* Artly_iOSUITests */,
-				2D61AC382E866483007F10F4 /* Products */,
+				2D7C136D2E8D466800711549 /* ARTLY */,
+				2D7C13842E8D466A00711549 /* ARTLYTests */,
+				2D7C138E2E8D466A00711549 /* ARTLYUITests */,
+				2D7C136C2E8D466800711549 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		2D61AC382E866483007F10F4 /* Products */ = {
+		2D7C136C2E8D466800711549 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				2D61AC372E866483007F10F4 /* Artly_iOS.app */,
-				2D61AC442E866485007F10F4 /* Artly_iOSTests.xctest */,
-				2D61AC4E2E866485007F10F4 /* Artly_iOSUITests.xctest */,
+				2D7C136B2E8D466800711549 /* ARTLY.app */,
+				2D7C13812E8D466A00711549 /* ARTLYTests.xctest */,
+				2D7C138B2E8D466A00711549 /* ARTLYUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -95,134 +108,134 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		2D61AC362E866483007F10F4 /* Artly_iOS */ = {
+		2D7C136A2E8D466800711549 /* ARTLY */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 2D61AC582E866485007F10F4 /* Build configuration list for PBXNativeTarget "Artly_iOS" */;
+			buildConfigurationList = 2D7C13942E8D466A00711549 /* Build configuration list for PBXNativeTarget "ARTLY" */;
 			buildPhases = (
-				2D61AC332E866483007F10F4 /* Sources */,
-				2D61AC342E866483007F10F4 /* Frameworks */,
-				2D61AC352E866483007F10F4 /* Resources */,
+				2D7C13672E8D466800711549 /* Sources */,
+				2D7C13682E8D466800711549 /* Frameworks */,
+				2D7C13692E8D466800711549 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				2D61AC392E866483007F10F4 /* Artly_iOS */,
+				2D7C136D2E8D466800711549 /* ARTLY */,
 			);
-			name = Artly_iOS;
+			name = ARTLY;
 			packageProductDependencies = (
 			);
-			productName = Artly_iOS;
-			productReference = 2D61AC372E866483007F10F4 /* Artly_iOS.app */;
+			productName = ARTLY;
+			productReference = 2D7C136B2E8D466800711549 /* ARTLY.app */;
 			productType = "com.apple.product-type.application";
 		};
-		2D61AC432E866485007F10F4 /* Artly_iOSTests */ = {
+		2D7C13802E8D466A00711549 /* ARTLYTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 2D61AC5B2E866485007F10F4 /* Build configuration list for PBXNativeTarget "Artly_iOSTests" */;
+			buildConfigurationList = 2D7C13992E8D466A00711549 /* Build configuration list for PBXNativeTarget "ARTLYTests" */;
 			buildPhases = (
-				2D61AC402E866485007F10F4 /* Sources */,
-				2D61AC412E866485007F10F4 /* Frameworks */,
-				2D61AC422E866485007F10F4 /* Resources */,
+				2D7C137D2E8D466A00711549 /* Sources */,
+				2D7C137E2E8D466A00711549 /* Frameworks */,
+				2D7C137F2E8D466A00711549 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				2D61AC462E866485007F10F4 /* PBXTargetDependency */,
+				2D7C13832E8D466A00711549 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				2D61AC472E866485007F10F4 /* Artly_iOSTests */,
+				2D7C13842E8D466A00711549 /* ARTLYTests */,
 			);
-			name = Artly_iOSTests;
+			name = ARTLYTests;
 			packageProductDependencies = (
 			);
-			productName = Artly_iOSTests;
-			productReference = 2D61AC442E866485007F10F4 /* Artly_iOSTests.xctest */;
+			productName = ARTLYTests;
+			productReference = 2D7C13812E8D466A00711549 /* ARTLYTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		2D61AC4D2E866485007F10F4 /* Artly_iOSUITests */ = {
+		2D7C138A2E8D466A00711549 /* ARTLYUITests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 2D61AC5E2E866485007F10F4 /* Build configuration list for PBXNativeTarget "Artly_iOSUITests" */;
+			buildConfigurationList = 2D7C139C2E8D466A00711549 /* Build configuration list for PBXNativeTarget "ARTLYUITests" */;
 			buildPhases = (
-				2D61AC4A2E866485007F10F4 /* Sources */,
-				2D61AC4B2E866485007F10F4 /* Frameworks */,
-				2D61AC4C2E866485007F10F4 /* Resources */,
+				2D7C13872E8D466A00711549 /* Sources */,
+				2D7C13882E8D466A00711549 /* Frameworks */,
+				2D7C13892E8D466A00711549 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				2D61AC502E866485007F10F4 /* PBXTargetDependency */,
+				2D7C138D2E8D466A00711549 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				2D61AC512E866485007F10F4 /* Artly_iOSUITests */,
+				2D7C138E2E8D466A00711549 /* ARTLYUITests */,
 			);
-			name = Artly_iOSUITests;
+			name = ARTLYUITests;
 			packageProductDependencies = (
 			);
-			productName = Artly_iOSUITests;
-			productReference = 2D61AC4E2E866485007F10F4 /* Artly_iOSUITests.xctest */;
+			productName = ARTLYUITests;
+			productReference = 2D7C138B2E8D466A00711549 /* ARTLYUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		2D61AC2F2E866483007F10F4 /* Project object */ = {
+		2D7C13632E8D466800711549 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 1630;
 				LastUpgradeCheck = 1630;
 				TargetAttributes = {
-					2D61AC362E866483007F10F4 = {
+					2D7C136A2E8D466800711549 = {
 						CreatedOnToolsVersion = 16.3;
 					};
-					2D61AC432E866485007F10F4 = {
+					2D7C13802E8D466A00711549 = {
 						CreatedOnToolsVersion = 16.3;
-						TestTargetID = 2D61AC362E866483007F10F4;
+						TestTargetID = 2D7C136A2E8D466800711549;
 					};
-					2D61AC4D2E866485007F10F4 = {
+					2D7C138A2E8D466A00711549 = {
 						CreatedOnToolsVersion = 16.3;
-						TestTargetID = 2D61AC362E866483007F10F4;
+						TestTargetID = 2D7C136A2E8D466800711549;
 					};
 				};
 			};
-			buildConfigurationList = 2D61AC322E866483007F10F4 /* Build configuration list for PBXProject "Artly_iOS" */;
+			buildConfigurationList = 2D7C13662E8D466800711549 /* Build configuration list for PBXProject "ARTLY" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
 				Base,
 			);
-			mainGroup = 2D61AC2E2E866483007F10F4;
+			mainGroup = 2D7C13622E8D466800711549;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
-			productRefGroup = 2D61AC382E866483007F10F4 /* Products */;
+			productRefGroup = 2D7C136C2E8D466800711549 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				2D61AC362E866483007F10F4 /* Artly_iOS */,
-				2D61AC432E866485007F10F4 /* Artly_iOSTests */,
-				2D61AC4D2E866485007F10F4 /* Artly_iOSUITests */,
+				2D7C136A2E8D466800711549 /* ARTLY */,
+				2D7C13802E8D466A00711549 /* ARTLYTests */,
+				2D7C138A2E8D466A00711549 /* ARTLYUITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		2D61AC352E866483007F10F4 /* Resources */ = {
+		2D7C13692E8D466800711549 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		2D61AC422E866485007F10F4 /* Resources */ = {
+		2D7C137F2E8D466A00711549 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		2D61AC4C2E866485007F10F4 /* Resources */ = {
+		2D7C13892E8D466A00711549 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -232,21 +245,21 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		2D61AC332E866483007F10F4 /* Sources */ = {
+		2D7C13672E8D466800711549 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		2D61AC402E866485007F10F4 /* Sources */ = {
+		2D7C137D2E8D466A00711549 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		2D61AC4A2E866485007F10F4 /* Sources */ = {
+		2D7C13872E8D466A00711549 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -256,20 +269,74 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		2D61AC462E866485007F10F4 /* PBXTargetDependency */ = {
+		2D7C13832E8D466A00711549 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 2D61AC362E866483007F10F4 /* Artly_iOS */;
-			targetProxy = 2D61AC452E866485007F10F4 /* PBXContainerItemProxy */;
+			target = 2D7C136A2E8D466800711549 /* ARTLY */;
+			targetProxy = 2D7C13822E8D466A00711549 /* PBXContainerItemProxy */;
 		};
-		2D61AC502E866485007F10F4 /* PBXTargetDependency */ = {
+		2D7C138D2E8D466A00711549 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 2D61AC362E866483007F10F4 /* Artly_iOS */;
-			targetProxy = 2D61AC4F2E866485007F10F4 /* PBXContainerItemProxy */;
+			target = 2D7C136A2E8D466800711549 /* ARTLY */;
+			targetProxy = 2D7C138C2E8D466A00711549 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		2D61AC562E866485007F10F4 /* Debug */ = {
+		2D7C13952E8D466A00711549 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ARTLY/Info.plist;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = oddlemon.ARTLY;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		2D7C13962E8D466A00711549 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ARTLY/Info.plist;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = oddlemon.ARTLY;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		2D7C13972E8D466A00711549 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -332,7 +399,7 @@
 			};
 			name = Debug;
 		};
-		2D61AC572E866485007F10F4 /* Release */ = {
+		2D7C13982E8D466A00711549 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -388,61 +455,7 @@
 			};
 			name = Release;
 		};
-		2D61AC592E866485007F10F4 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "oddlemon.Artly-iOS";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
-		};
-		2D61AC5A2E866485007F10F4 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "oddlemon.Artly-iOS";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Release;
-		};
-		2D61AC5C2E866485007F10F4 /* Debug */ = {
+		2D7C139A2E8D466A00711549 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -451,16 +464,16 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.4;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "oddlemon.Artly-iOSTests";
+				PRODUCT_BUNDLE_IDENTIFIER = oddlemon.ARTLYTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Artly_iOS.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Artly_iOS";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ARTLY.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ARTLY";
 			};
 			name = Debug;
 		};
-		2D61AC5D2E866485007F10F4 /* Release */ = {
+		2D7C139B2E8D466A00711549 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -469,87 +482,87 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.4;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "oddlemon.Artly-iOSTests";
+				PRODUCT_BUNDLE_IDENTIFIER = oddlemon.ARTLYTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Artly_iOS.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Artly_iOS";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ARTLY.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ARTLY";
 			};
 			name = Release;
 		};
-		2D61AC5F2E866485007F10F4 /* Debug */ = {
+		2D7C139D2E8D466A00711549 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "oddlemon.Artly-iOSUITests";
+				PRODUCT_BUNDLE_IDENTIFIER = oddlemon.ARTLYUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = Artly_iOS;
+				TEST_TARGET_NAME = ARTLY;
 			};
 			name = Debug;
 		};
-		2D61AC602E866485007F10F4 /* Release */ = {
+		2D7C139E2E8D466A00711549 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "oddlemon.Artly-iOSUITests";
+				PRODUCT_BUNDLE_IDENTIFIER = oddlemon.ARTLYUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = Artly_iOS;
+				TEST_TARGET_NAME = ARTLY;
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		2D61AC322E866483007F10F4 /* Build configuration list for PBXProject "Artly_iOS" */ = {
+		2D7C13662E8D466800711549 /* Build configuration list for PBXProject "ARTLY" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				2D61AC562E866485007F10F4 /* Debug */,
-				2D61AC572E866485007F10F4 /* Release */,
+				2D7C13972E8D466A00711549 /* Debug */,
+				2D7C13982E8D466A00711549 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		2D61AC582E866485007F10F4 /* Build configuration list for PBXNativeTarget "Artly_iOS" */ = {
+		2D7C13942E8D466A00711549 /* Build configuration list for PBXNativeTarget "ARTLY" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				2D61AC592E866485007F10F4 /* Debug */,
-				2D61AC5A2E866485007F10F4 /* Release */,
+				2D7C13952E8D466A00711549 /* Debug */,
+				2D7C13962E8D466A00711549 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		2D61AC5B2E866485007F10F4 /* Build configuration list for PBXNativeTarget "Artly_iOSTests" */ = {
+		2D7C13992E8D466A00711549 /* Build configuration list for PBXNativeTarget "ARTLYTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				2D61AC5C2E866485007F10F4 /* Debug */,
-				2D61AC5D2E866485007F10F4 /* Release */,
+				2D7C139A2E8D466A00711549 /* Debug */,
+				2D7C139B2E8D466A00711549 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		2D61AC5E2E866485007F10F4 /* Build configuration list for PBXNativeTarget "Artly_iOSUITests" */ = {
+		2D7C139C2E8D466A00711549 /* Build configuration list for PBXNativeTarget "ARTLYUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				2D61AC5F2E866485007F10F4 /* Debug */,
-				2D61AC602E866485007F10F4 /* Release */,
+				2D7C139D2E8D466A00711549 /* Debug */,
+				2D7C139E2E8D466A00711549 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 	};
-	rootObject = 2D61AC2F2E866483007F10F4 /* Project object */;
+	rootObject = 2D7C13632E8D466800711549 /* Project object */;
 }
