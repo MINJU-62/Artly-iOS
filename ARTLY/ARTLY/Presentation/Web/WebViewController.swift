@@ -1,4 +1,4 @@
-// WebViewController.swift - 수정됨
+// WebViewController.swift
 
 import UIKit
 import WebKit
@@ -22,8 +22,6 @@ class WebViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        print("[WebViewController] viewDidLoad 시작")
-        
         // 1. Delegate 설정
         webViewHandler.delegate = self
         
@@ -37,15 +35,11 @@ class WebViewController: UIViewController {
         
         // 4. 페이지 로드
         webViewHandler.loadInitialPage()
-        
-        print("[WebViewController] viewDidLoad 완료")
     }
     
     // MARK: - Setup
 
     private func setupUI() {
-        print("[WebViewController] setupUI 시작")
-        
         view.backgroundColor = .white
         
         // WebView 추가
@@ -68,14 +62,6 @@ class WebViewController: UIViewController {
             activityIndicator.centerXAnchor.constraint(equalTo: view.centerXAnchor),
             activityIndicator.centerYAnchor.constraint(equalTo: view.centerYAnchor)
         ])
-        
-        print("[WebViewController] setupUI 완료")
-        print("[WebViewController] WebView frame: \(webView.frame)")
-    }
-    
-    override func viewDidLayoutSubviews() {
-        super.viewDidLayoutSubviews()
-        print("[WebViewController] viewDidLayoutSubviews - WebView frame: \(webView.frame)")
     }
     
     /// 권한 거부 시 사용자에게 설정 앱으로 이동하도록 안내하는 Alert
@@ -99,7 +85,6 @@ class WebViewController: UIViewController {
 extension WebViewController: WebViewHandlerDelegate {
     
     func webViewLoadingStateChanged(isLoading: Bool) {
-        print("[WebViewController] Loading state changed: \(isLoading)")
         DispatchQueue.main.async {
             if isLoading {
                 self.activityIndicator.startAnimating()
@@ -113,10 +98,7 @@ extension WebViewController: WebViewHandlerDelegate {
         let appHost = URL(string: "https://artly.soundgram.co.kr/")?.host
         let targetHost = url.host
         
-        let shouldOpen = targetHost != appHost && (url.scheme == "http" || url.scheme == "https")
-        print("[WebViewController] Should open external: \(shouldOpen) for URL: \(url)")
-        
-        return shouldOpen
+        return targetHost != appHost && (url.scheme == "http" || url.scheme == "https")
     }
 
     func webViewNeedsPermissionAlert() {
@@ -126,6 +108,6 @@ extension WebViewController: WebViewHandlerDelegate {
     }
     
     func webViewDidReceiveJSMessage(name: String, body: Any) {
-        print("[WebViewController] JS Message Received (\(name)): \(body)")
+        // 필요 시 여기서 메시지 처리 로직 구현
     }
 }
