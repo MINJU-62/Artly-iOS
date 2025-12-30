@@ -1,9 +1,13 @@
-// WebViewHandler.swift
+//
+//  WebViewHandler.swift
+//  ARTLY
+//
 
 import UIKit
 import WebKit
 import AVFoundation
 
+// MARK: - Delegate Protocol
 protocol WebViewHandlerDelegate: AnyObject {
     func webViewLoadingStateChanged(isLoading: Bool)
     func webViewShouldOpenExternal(url: URL) -> Bool
@@ -11,7 +15,8 @@ protocol WebViewHandlerDelegate: AnyObject {
     func webViewDidReceiveJSMessage(name: String, body: Any)
 }
 
-final class WebViewHandler: NSObject {
+// MARK: - WebViewHandler Class
+final class WebViewHandler: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
     
     // MARK: - Constants
     private let messageHandlerName = "NativeBridge"
@@ -24,20 +29,50 @@ final class WebViewHandler: NSObject {
 
     // MARK: - Init
     override init() {
-        // 1. Configuration 설정
         let webConfiguration = WKWebViewConfiguration()
         
-        // 2. WKWebView 생성
         self.webView = WKWebView(frame: .zero, configuration: webConfiguration)
         
-        // User-Agent 설정 (서버 차단이나 모바일 뷰 깨짐 방지를 위해 기본값 사용 권장)
-        // self.webView.customUserAgent = "..." // 필요 시에만 주석 해제
+        super.init() // ✅ NSObject 초기화
         
-        super.init()
+        setupUserContentController(webConfiguration.userContentController)
         
-        // 3. UserContentController 설정
-        let contentController = webView.configuration.userContentController
+        self.webView.navigationDelegate = self
+        self.webView.uiDelegate = self
+        self.webView.allowsBackForwardNavigationGestures = true
+        self.webView.translatesAutoresizingMaskIntoConstraints = false
+        self.webView.configuration.preferences.javaScriptEnabled = true
         
+        if #available(iOS 14.0, *) {
+            self.webView.configuration.defaultWebpagePreferences.allowsContentJavaScript = true
+        }
+        
+        if #available(iOS 16.4, *) {
+            self.webView.isInspectable = true
+        }
+    }
+    
+    deinit {
+        webView.configuration.userContentController.removeAllUserScripts()
+        webView.configuration.userContentController.removeScriptMessageHandler(forName: messageHandlerName)
+        webView.configuration.userContentController.removeScriptMessageHandler(forName: setUserIdHandlerName)
+        webView.configuration.userContentController.removeScriptMessageHandler(forName: getFcmTokenHandlerName)
+    }
+    
+    // MARK: - Public Methods
+    func loadInitialPage() {
+        guard let url = URL(string: "https://artly.soundgram.co.kr/") else { return }
+        
+        let request = URLRequest(url: url)
+        delegate?.webViewLoadingStateChanged(isLoading: true)
+        
+        DispatchQueue.main.async { [weak self] in
+            self?.webView.load(request)
+        }
+    }
+    
+    // MARK: - Private Setup Methods
+    private func setupUserContentController(_ contentController: WKUserContentController) {
         // [Script 1] Zoom 방지
         let zoomScript = WKUserScript(
             source: """
@@ -52,7 +87,7 @@ final class WebViewHandler: NSObject {
         )
         contentController.addUserScript(zoomScript)
         
-        // [Script 2] iOS Service Worker 충돌 방지 (흰 화면 방지용 안전 장치)
+        // [Script 2] iOS Service Worker 충돌 방지
         let swPolyfillScript = WKUserScript(
             source: """
             if (typeof navigator.serviceWorker === 'undefined') {
@@ -76,45 +111,12 @@ final class WebViewHandler: NSObject {
         contentController.add(self, name: messageHandlerName)
         contentController.add(self, name: setUserIdHandlerName)
         contentController.add(self, name: getFcmTokenHandlerName)
-        
-        // 4. Delegate 및 설정
-        self.webView.navigationDelegate = self
-        self.webView.uiDelegate = self
-        self.webView.allowsBackForwardNavigationGestures = true
-        self.webView.translatesAutoresizingMaskIntoConstraints = false
-        
-        self.webView.configuration.preferences.javaScriptEnabled = true
-        if #available(iOS 14.0, *) {
-            self.webView.configuration.defaultWebpagePreferences.allowsContentJavaScript = true
-        }
-        
-        // iOS 16.4+ 디버깅 허용 (배포 시 필요 없으면 #if DEBUG로 감싸도 됨)
-        if #available(iOS 16.4, *) {
-            self.webView.isInspectable = true
-        }
-    }
-
-    deinit {
-        webView.configuration.userContentController.removeAllUserScripts()
-        webView.configuration.userContentController.removeScriptMessageHandler(forName: messageHandlerName)
-        webView.configuration.userContentController.removeScriptMessageHandler(forName: setUserIdHandlerName)
-        webView.configuration.userContentController.removeScriptMessageHandler(forName: getFcmTokenHandlerName)
-    }
-
-    func loadInitialPage() {
-        guard let url = URL(string: "https://artly.soundgram.co.kr/") else { return }
-        
-        let request = URLRequest(url: url)
-        delegate?.webViewLoadingStateChanged(isLoading: true)
-        
-        DispatchQueue.main.async { [weak self] in
-            self?.webView.load(request)
-        }
     }
 }
 
-// MARK: - WKNavigationDelegate
-extension WebViewHandler: WKNavigationDelegate {
+// MARK: - WKNavigationDelegate Implementation
+// ✅ Extension에는 프로토콜 이름을 제거하여 'Redundant conformance' 오류 해결
+extension WebViewHandler {
 
     func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
         delegate?.webViewLoadingStateChanged(isLoading: true)
@@ -141,13 +143,33 @@ extension WebViewHandler: WKNavigationDelegate {
             decisionHandler(.allow)
             return
         }
-        
-        if delegate?.webViewShouldOpenExternal(url: url) == true {
-            UIApplication.shared.open(url)
+
+        // 1. target="_blank" (새 창 열기) 처리
+        // 링크가 새 창을 요구하는 경우(targetFrame이 nil), 현재 웹뷰에서 로드하도록 강제
+        if navigationAction.targetFrame == nil {
+            webView.load(navigationAction.request)
             decisionHandler(.cancel)
             return
         }
-        
+
+        // 2. [핵심] 서브 프레임(iframe) 내부 동작은 무조건 허용
+        // "Attempting to perform subframe navigation" 오류 및 기능 차단 방지
+        if let targetFrame = navigationAction.targetFrame, !targetFrame.isMainFrame {
+            decisionHandler(.allow)
+            return
+        }
+
+        // 3. 메인 프레임(전체 화면) 이동일 때만 외부 링크인지 확인
+        if delegate?.webViewShouldOpenExternal(url: url) == true {
+            // 외부 링크라면 Safari 앱으로 열기
+            UIApplication.shared.open(url, options: [:], completionHandler: nil)
+            
+            // 웹뷰 내부 이동은 취소
+            decisionHandler(.cancel)
+            return
+        }
+
+        // 내부 링크라면 웹뷰 이동 허용
         decisionHandler(.allow)
     }
     
@@ -157,9 +179,10 @@ extension WebViewHandler: WKNavigationDelegate {
     }
 }
 
-// MARK: - WKUIDelegate
-extension WebViewHandler: WKUIDelegate {
+// MARK: - WKUIDelegate Implementation
+extension WebViewHandler {
     
+    // 1. Alert 처리
     func webView(
         _ webView: WKWebView,
         runJavaScriptAlertPanelWithMessage message: String,
@@ -173,6 +196,7 @@ extension WebViewHandler: WKUIDelegate {
         webView.presentingViewController()?.present(alertController, animated: true)
     }
 
+    // 2. Confirm 처리
     func webView(
         _ webView: WKWebView,
         runJavaScriptConfirmPanelWithMessage message: String,
@@ -188,7 +212,26 @@ extension WebViewHandler: WKUIDelegate {
         }))
         webView.presentingViewController()?.present(alertController, animated: true)
     }
+    
+    // 3. 새 창 열기 (window.open / target="_blank") 처리
+    func webView(
+        _ webView: WKWebView,
+        createWebViewWith configuration: WKWebViewConfiguration,
+        for navigationAction: WKNavigationAction,
+        windowFeatures: WKWindowFeatures
+    ) -> WKWebView? {
+        // 외부 링크/내부 링크 판단하여 Safari로 열거나 현재 웹뷰에서 로드
+        if let url = navigationAction.request.url {
+            if delegate?.webViewShouldOpenExternal(url: url) == true {
+                UIApplication.shared.open(url, options: [:], completionHandler: nil)
+            } else {
+                webView.load(navigationAction.request)
+            }
+        }
+        return nil // 새 WKWebView를 만들지 않음 (팝업 차단)
+    }
 
+    // 4. 권한 요청 (카메라 등)
     func webView(
         _ webView: WKWebView,
         requestMediaCapturePermissionFor origin: WKSecurityOrigin,
@@ -223,8 +266,8 @@ extension WebViewHandler: WKUIDelegate {
     }
 }
 
-// MARK: - WKScriptMessageHandler
-extension WebViewHandler: WKScriptMessageHandler {
+// MARK: - WKScriptMessageHandler Implementation
+extension WebViewHandler {
     func userContentController(
         _ userContentController: WKUserContentController,
         didReceive message: WKScriptMessage

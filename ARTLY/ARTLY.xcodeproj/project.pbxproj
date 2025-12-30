@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		2D55D0B52ED96B5C0013D077 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 2D55D0B42ED96B5C0013D077 /* FirebaseMessaging */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		2D7C13822E8D466A00711549 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -65,6 +69,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2D55D0B52ED96B5C0013D077 /* FirebaseMessaging in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -125,6 +130,7 @@
 			);
 			name = ARTLY;
 			packageProductDependencies = (
+				2D55D0B42ED96B5C0013D077 /* FirebaseMessaging */,
 			);
 			productName = ARTLY;
 			productReference = 2D7C136B2E8D466800711549 /* ARTLY.app */;
@@ -208,6 +214,9 @@
 			);
 			mainGroup = 2D7C13622E8D466800711549;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				2D55D0B32ED96B5C0013D077 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 2D7C136C2E8D466800711549 /* Products */;
 			projectDirPath = "";
@@ -289,6 +298,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 6KQ29YBG92;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ARTLY/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -316,6 +326,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 6KQ29YBG92;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ARTLY/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -563,6 +574,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		2D55D0B32ED96B5C0013D077 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.6.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		2D55D0B42ED96B5C0013D077 /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2D55D0B32ED96B5C0013D077 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 2D7C13632E8D466800711549 /* Project object */;
 }
