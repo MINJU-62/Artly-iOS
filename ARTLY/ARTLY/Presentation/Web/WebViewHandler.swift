@@ -1,8 +1,3 @@
-//
-//  WebViewHandler.swift
-//  ARTLY
-//
-
 import UIKit
 import WebKit
 import AVFoundation
@@ -22,6 +17,7 @@ final class WebViewHandler: NSObject, WKNavigationDelegate, WKUIDelegate, WKScri
     private let messageHandlerName = "NativeBridge"
     private let setUserIdHandlerName = "setUserId"
     private let getFcmTokenHandlerName = "getFcmToken"
+    private let downloadImageHandlerName = "downloadImage"
     
     // MARK: - Properties
     weak var delegate: WebViewHandlerDelegate?
@@ -33,9 +29,12 @@ final class WebViewHandler: NSObject, WKNavigationDelegate, WKUIDelegate, WKScri
         
         self.webView = WKWebView(frame: .zero, configuration: webConfiguration)
         
-        super.init() // ✅ NSObject 초기화
+        super.init()
         
         setupUserContentController(webConfiguration.userContentController)
+        
+        // 다운로드 핸들러 (혹시 나중에 쓸 수도 있으니 유지)
+        webConfiguration.userContentController.add(self, name: downloadImageHandlerName)
         
         self.webView.navigationDelegate = self
         self.webView.uiDelegate = self
@@ -57,6 +56,7 @@ final class WebViewHandler: NSObject, WKNavigationDelegate, WKUIDelegate, WKScri
         webView.configuration.userContentController.removeScriptMessageHandler(forName: messageHandlerName)
         webView.configuration.userContentController.removeScriptMessageHandler(forName: setUserIdHandlerName)
         webView.configuration.userContentController.removeScriptMessageHandler(forName: getFcmTokenHandlerName)
+        webView.configuration.userContentController.removeScriptMessageHandler(forName: downloadImageHandlerName)
     }
     
     // MARK: - Public Methods
@@ -73,7 +73,7 @@ final class WebViewHandler: NSObject, WKNavigationDelegate, WKUIDelegate, WKScri
     
     // MARK: - Private Setup Methods
     private func setupUserContentController(_ contentController: WKUserContentController) {
-        // [Script 1] Zoom 방지
+        // Zoom 방지
         let zoomScript = WKUserScript(
             source: """
             var meta = document.createElement('meta');
@@ -87,7 +87,7 @@ final class WebViewHandler: NSObject, WKNavigationDelegate, WKUIDelegate, WKScri
         )
         contentController.addUserScript(zoomScript)
         
-        // [Script 2] iOS Service Worker 충돌 방지
+        // iOS Service Worker 충돌 방지
         let swPolyfillScript = WKUserScript(
             source: """
             if (typeof navigator.serviceWorker === 'undefined') {
@@ -112,10 +112,58 @@ final class WebViewHandler: NSObject, WKNavigationDelegate, WKUIDelegate, WKScri
         contentController.add(self, name: setUserIdHandlerName)
         contentController.add(self, name: getFcmTokenHandlerName)
     }
+    
+    // MARK: - Image Download Logic
+    private func saveImageToGallery(urlString: String) {
+        // Case 1: Base64 데이터가 넘어온 경우 (리액트 html-to-image가 보내는 방식)
+        if urlString.hasPrefix("data:image") {
+            // "data:image/png;base64," 같은 앞부분 떼어내기
+            guard let range = urlString.range(of: "base64,") else {
+                return
+            }
+            let base64String = String(urlString[range.upperBound...])
+            
+            // 공백이나 줄바꿈 제거
+            let cleanBase64 = base64String.replacingOccurrences(of: "\r\n", with: "")
+                                          .replacingOccurrences(of: "\n", with: "")
+            
+            if let data = Data(base64Encoded: cleanBase64),
+               let image = UIImage(data: data) {
+                DispatchQueue.main.async {
+                    UIImageWriteToSavedPhotosAlbum(image, self, #selector(self.image(_:didFinishSavingWithError:contextInfo:)), nil)
+                }
+            }
+            return
+        }
+        
+        // Case 2: 일반 HTTP URL이 넘어온 경우
+        guard let url = URL(string: urlString) else { return }
+        URLSession.shared.dataTask(with: url) { [weak self] data, response, error in
+            guard let self = self else { return }
+            guard let data = data, let image = UIImage(data: data), error == nil else {
+                return
+            }
+            
+            DispatchQueue.main.async {
+                UIImageWriteToSavedPhotosAlbum(image, self, #selector(self.image(_:didFinishSavingWithError:contextInfo:)), nil)
+            }
+        }.resume()
+    }
+
+    // 저장 완료 후 알림 띄우기
+    @objc func image(_ image: UIImage, didFinishSavingWithError error: Error?, contextInfo: UnsafeRawPointer) {
+        if let error = error {
+            print("저장 실패에 실패하셨습니다.: \(error.localizedDescription)")
+        } else {
+            // 저장 성공 알림창 띄우기
+            let alertController = UIAlertController(title: "저장 완료", message: "이미지가 갤러리에 저장되었습니다.", preferredStyle: .alert)
+            alertController.addAction(UIAlertAction(title: "확인", style: .default))
+            webView.presentingViewController()?.present(alertController, animated: true)
+        }
+    }
 }
 
 // MARK: - WKNavigationDelegate Implementation
-// ✅ Extension에는 프로토콜 이름을 제거하여 'Redundant conformance' 오류 해결
 extension WebViewHandler {
 
     func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
@@ -143,37 +191,35 @@ extension WebViewHandler {
             decisionHandler(.allow)
             return
         }
+        
+        // 웹에서 이미지를 다운받으려고 하면 가로채서 iOS에 저장
+        if url.absoluteString.hasPrefix("data:image") {
+            saveImageToGallery(urlString: url.absoluteString)
+            decisionHandler(.cancel) // 페이지 이동 차단
+            return
+        }
 
-        // 1. target="_blank" (새 창 열기) 처리
-        // 링크가 새 창을 요구하는 경우(targetFrame이 nil), 현재 웹뷰에서 로드하도록 강제
+        // iframe 등 서브 프레임 처리
         if navigationAction.targetFrame == nil {
             webView.load(navigationAction.request)
             decisionHandler(.cancel)
             return
         }
-
-        // 2. [핵심] 서브 프레임(iframe) 내부 동작은 무조건 허용
-        // "Attempting to perform subframe navigation" 오류 및 기능 차단 방지
         if let targetFrame = navigationAction.targetFrame, !targetFrame.isMainFrame {
             decisionHandler(.allow)
             return
         }
-
-        // 3. 메인 프레임(전체 화면) 이동일 때만 외부 링크인지 확인
+        
+        // 외부 링크 처리
         if delegate?.webViewShouldOpenExternal(url: url) == true {
-            // 외부 링크라면 Safari 앱으로 열기
             UIApplication.shared.open(url, options: [:], completionHandler: nil)
-            
-            // 웹뷰 내부 이동은 취소
             decisionHandler(.cancel)
             return
         }
 
-        // 내부 링크라면 웹뷰 이동 허용
         decisionHandler(.allow)
     }
     
-    // 렌더링 프로세스 종료 시 자동 새로고침 (흰 화면 방지)
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
         webView.reload()
     }
@@ -182,7 +228,6 @@ extension WebViewHandler {
 // MARK: - WKUIDelegate Implementation
 extension WebViewHandler {
     
-    // 1. Alert 처리
     func webView(
         _ webView: WKWebView,
         runJavaScriptAlertPanelWithMessage message: String,
@@ -196,7 +241,7 @@ extension WebViewHandler {
         webView.presentingViewController()?.present(alertController, animated: true)
     }
 
-    // 2. Confirm 처리
+    // 아까 여기에 잘못 들어갔던 코드를 삭제하고 원상복구 했습니다.
     func webView(
         _ webView: WKWebView,
         runJavaScriptConfirmPanelWithMessage message: String,
@@ -213,14 +258,12 @@ extension WebViewHandler {
         webView.presentingViewController()?.present(alertController, animated: true)
     }
     
-    // 3. 새 창 열기 (window.open / target="_blank") 처리
     func webView(
         _ webView: WKWebView,
         createWebViewWith configuration: WKWebViewConfiguration,
         for navigationAction: WKNavigationAction,
         windowFeatures: WKWindowFeatures
     ) -> WKWebView? {
-        // 외부 링크/내부 링크 판단하여 Safari로 열거나 현재 웹뷰에서 로드
         if let url = navigationAction.request.url {
             if delegate?.webViewShouldOpenExternal(url: url) == true {
                 UIApplication.shared.open(url, options: [:], completionHandler: nil)
@@ -228,10 +271,9 @@ extension WebViewHandler {
                 webView.load(navigationAction.request)
             }
         }
-        return nil // 새 WKWebView를 만들지 않음 (팝업 차단)
+        return nil
     }
 
-    // 4. 권한 요청 (카메라 등)
     func webView(
         _ webView: WKWebView,
         requestMediaCapturePermissionFor origin: WKSecurityOrigin,
@@ -282,6 +324,11 @@ extension WebViewHandler {
         case messageHandlerName:
             delegate?.webViewDidReceiveJSMessage(name: message.name, body: message.body)
             
+        case downloadImageHandlerName:
+            if let urlString = message.body as? String {
+                saveImageToGallery(urlString: urlString)
+            }
+            
         default:
             break
         }
@@ -297,10 +344,8 @@ extension WebViewHandler {
         
         guard let userId = finalUserId else { return }
         
-        // 1. UserID 저장
         FCMService.shared.saveUserId(userId)
         
-        // 2. 현재 토큰이 있다면 서버로 즉시 전송
         if let token = FCMService.shared.getToken() {
             FCMService.shared.sendTokenToServer(token, userId: userId)
         }

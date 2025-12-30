@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		2D55D0B52ED96B5C0013D077 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 2D55D0B42ED96B5C0013D077 /* FirebaseMessaging */; };
+		2D55D0E42EE153660013D077 /* FirebaseInAppMessaging-Beta in Frameworks */ = {isa = PBXBuildFile; productRef = 2D55D0E32EE153660013D077 /* FirebaseInAppMessaging-Beta */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -70,6 +71,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				2D55D0B52ED96B5C0013D077 /* FirebaseMessaging in Frameworks */,
+				2D55D0E42EE153660013D077 /* FirebaseInAppMessaging-Beta in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -131,6 +133,7 @@
 			name = ARTLY;
 			packageProductDependencies = (
 				2D55D0B42ED96B5C0013D077 /* FirebaseMessaging */,
+				2D55D0E32EE153660013D077 /* FirebaseInAppMessaging-Beta */,
 			);
 			productName = ARTLY;
 			productReference = 2D7C136B2E8D466800711549 /* ARTLY.app */;
@@ -296,8 +299,9 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ARTLY/ARTLY.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 1.0.1;
 				DEVELOPMENT_TEAM = 6KQ29YBG92;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ARTLY/Info.plist;
@@ -310,7 +314,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = oddlemon.ARTLY;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -324,8 +328,9 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ARTLY/ARTLY.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 1.0.1;
 				DEVELOPMENT_TEAM = 6KQ29YBG92;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ARTLY/Info.plist;
@@ -338,7 +343,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = oddlemon.ARTLY;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -591,6 +596,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 2D55D0B32ED96B5C0013D077 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseMessaging;
+		};
+		2D55D0E32EE153660013D077 /* FirebaseInAppMessaging-Beta */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2D55D0B32ED96B5C0013D077 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = "FirebaseInAppMessaging-Beta";
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
